@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firebird IIS – Study Abroad. Even With Low Marks.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --night: #0a0f1e;
+    --navy: #0d1630;
+    --deep: #111d3c;
+    --gold: #e8a020;
+    --gold-light: #f5c050;
+    --amber: #ff8c00;
+    --white: #f8f4ef;
+    --off-white: #ede8e0;
+    --muted: #8a9ab5;
+    --green: #22c55e;
+    --card-bg: rgba(255,255,255,0.04);
+    --border: rgba(232,160,32,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--night);
+    color: var(--white);
+    overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999; opacity: 0.6;
+  }
+
+  /* ─── UTILITY ─── */
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .gold { color: var(--gold); }
+  .tag {
+    display: inline-block;
+    background: rgba(232,160,32,0.12);
+    border: 1px solid var(--border);
+    color: var(--gold-light);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+  }
+
+  /* ─── STICKY NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 14px 0;
+    background: rgba(10,15,30,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(232,160,32,0.1);
+    transition: padding 0.3s;
+  }
+  nav .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+  }
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+    color: var(--white);
+  }
+  .logo-text span { color: var(--gold); }
+  nav .nav-cta {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #25d366;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    padding: 9px 18px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn-wa:hover { background: #1ebe5d; transform: translateY(-1px); }
+  .btn-wa svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .btn-phone {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .btn-phone:hover { opacity: 0.75; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(232,160,32,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 10% 80%, rgba(13,22,48,0.9) 0%, transparent 70%),
+      linear-gradient(160deg, #0a0f1e 0%, #0d1a3a 50%, #0a0f1e 100%);
+  }
+  /* Decorative grid lines */
+  .hero-grid {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .hero-grid::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(232,160,32,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,160,32,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  /* Globe decorative circle */
+  .hero-orb {
+    position: absolute;
+    right: -120px; top: 50%;
+    transform: translateY(-50%);
+    width: 680px; height: 680px;
+    border-radius: 50%;
+    border: 1px solid rgba(232,160,32,0.12);
+    pointer-events: none;
+  }
+  .hero-orb::before {
+    content: '';
+    position: absolute;
+    inset: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(232,160,32,0.07);
+  }
+  .hero-orb::after {
+    content: '';
+    position: absolute;
+    inset: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,160,32,0.06) 0%, transparent 70%);
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 48px;
+    align-items: center;
+    width: 100%;
+    padding: 60px 0;
+  }
+
+  .hero-label {
+    margin-bottom: 20px;
+  }
+  .hero-headline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .hero-headline .line-accent {
+    color: var(--gold);
+    position: relative;
+    display: inline-block;
+  }
+  .hero-headline .line-accent::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: #b0bcd8;
+    max-width: 520px;
+    margin-bottom: 36px;
+    line-height: 1.75;
+  }
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 36px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,160,32,0.08);
+    border: 1px solid rgba(232,160,32,0.22);
+    color: var(--gold-light);
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    padding: 7px 14px;
+    border-radius: 40px;
+  }
+  .pill svg { width: 14px; height: 14px; }
+
+  .hero-ctas {
+    display: flex; flex-wrap: wrap; gap: 12px;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold);
+    color: var(--night);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    padding: 14px 28px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(232,160,32,0.3);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(232,160,32,0.4);
+  }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 14px 28px;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.2);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: rgba(232,160,32,0.5);
+    background: rgba(232,160,32,0.06);
+  }
+
+  /* ─── HERO FORM CARD ─── */
+  .hero-form-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(232,160,32,0.18);
+    border-radius: 8px;
+    padding: 32px 28px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-form-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--amber));
+  }
+  .hero-form-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+    color: var(--white);
+  }
+  .hero-form-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 11px 14px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group input:focus,
+  .form-group select:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--navy); color: var(--white); }
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--night);
+    border: none;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 14px;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 6px;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .form-note {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  .form-note svg { width: 11px; height: 11px; vertical-align: middle; }
+
+  /* ─── TRUST BAR ─── */
+  .trust-bar {
+    background: rgba(232,160,32,0.06);
+    border-top: 1px solid rgba(232,160,32,0.12);
+    border-bottom: 1px solid rgba(232,160,32,0.12);
+    padding: 24px 0;
+  }
+  .trust-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 32px;
+    border-right: 1px solid rgba(232,160,32,0.14);
+    flex: 1; min-width: 160px;
+    justify-content: center;
+  }
+  .trust-item:last-child { border-right: none; }
+  .trust-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .trust-label {
+    font-size: 0.78rem;
+    color: #8a9ab5;
+    line-height: 1.3;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 90px 0; }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-top: 12px;
+  }
+  .section-header p {
+    font-size: 1rem;
+    color: #8a9ab5;
+    margin-top: 14px;
+    max-width: 580px;
+    margin-left: auto; margin-right: auto;
+  }
+
+  /* ─── PAIN → SOLUTION ─── */
+  .pain-section {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  .pain-section::before {
+    content: '';
+    position: absolute; left: -200px; top: 50%;
+    transform: translateY(-50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,160,32,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .pain-content h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .pain-content p {
+    color: #8a9ab5;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .pain-list {
+    list-style: none;
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pain-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 0.95rem;
+    color: #c8d4e8;
+  }
+  .pain-list li .icon-x {
+    color: #ff5252;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-weight: 700;
+  }
+  .pain-list li .icon-check {
+    color: var(--green);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .solution-box {
+    background: rgba(232,160,32,0.07);
+    border: 1px solid rgba(232,160,32,0.22);
+    border-radius: 8px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .solution-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--amber));
+  }
+  .solution-big-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 3.5rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .solution-big-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .solution-items { display: flex; flex-direction: column; gap: 14px; }
+  .solution-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .solution-icon {
+    width: 40px; height: 40px;
+    background: rgba(232,160,32,0.12);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+  .solution-item-text strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+  .solution-item-text span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* ─── BENEFITS ─── */
+  .benefits-section { background: var(--night); }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .benefit-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 28px 24px;
+    transition: border-color 0.25s, transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .benefit-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .benefit-card:hover {
+    border-color: rgba(232,160,32,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+  .benefit-card:hover::before { opacity: 1; }
+  .benefit-card.featured {
+    background: rgba(232,160,32,0.07);
+    border-color: rgba(232,160,32,0.25);
+    grid-column: span 1;
+  }
+  .benefit-emoji {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: block;
+    line-height: 1;
+  }
+  .benefit-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+  .benefit-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── PATHWAY TIMELINE ─── */
+  .pathway-section {
+    background: var(--deep);
+    position: relative; overflow: hidden;
+  }
+  .pathway-section::after {
+    content: '';
+    position: absolute; right: -150px; top: 50%;
+    transform: translateY(-50%);
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,160,32,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 32px; top: 20px; bottom: 20px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), rgba(232,160,32,0.1));
+  }
+  .timeline-item {
+    display: flex; gap: 32px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .timeline-marker {
+    width: 64px; height: 64px;
+    background: rgba(232,160,32,0.12);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--gold);
+    position: relative; z-index: 1;
+  }
+  .timeline-content {
+    flex: 1;
+    padding-top: 16px;
+  }
+  .timeline-month {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    margin-bottom: 4px;
+  }
+  .timeline-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .timeline-content p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ─── FOR WHOM ─── */
+  .for-whom-section { background: var(--night); }
+  .for-whom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .whom-card {
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 32px 28px;
+    background: rgba(255,255,255,0.02);
+    display: flex; gap: 20px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .whom-card:hover {
+    border-color: rgba(232,160,32,0.25);
+    background: rgba(232,160,32,0.04);
+  }
+  .whom-card-icon {
+    font-size: 2.2rem; flex-shrink: 0; line-height: 1;
+    margin-top: 2px;
+  }
+  .whom-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+  .whom-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  /* ─── FAQ ─── */
+  .faq-section { background: var(--navy); }
+  .faq-list { max-width: 760px; margin: 0 auto; }
+  .faq-item {
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: left;
+    padding: 20px 0;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--gold); }
+  .faq-q svg {
+    flex-shrink: 0;
+    transition: transform 0.3s;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+  .faq-q[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .faq-a {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.35s ease;
+  }
+  .faq-a p {
+    padding-bottom: 20px;
+    font-size: 0.9rem;
+    color: #8a9ab5;
+    line-height: 1.8;
+  }
+
+  /* ─── SAFETY & PARENTS ─── */
+  .safety-section {
+    background: var(--deep);
+    position: relative; overflow: hidden;
+  }
+  .safety-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .safety-content h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .safety-content p {
+    color: #8a9ab5;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .safety-checklist {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 10px;
+    margin-top: 20px;
+  }
+  .safety-checklist li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 0.9rem;
+    color: #c0cce0;
+    line-height: 1.5;
+  }
+  .safety-checklist li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .safety-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .safety-stat-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .safety-stat-box.gold-box {
+    background: rgba(232,160,32,0.09);
+    border-color: rgba(232,160,32,0.25);
+    grid-column: span 2;
+  }
+  .stat-big {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.2rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-small {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 600;
+  }
+
+  /* ─── CTA SECTION ─── */
+  .cta-section {
+    background: linear-gradient(135deg, #0d1630 0%, #1a1008 60%, #0a0f1e 100%);
+    position: relative; overflow: hidden;
+    text-align: center;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(232,160,32,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-inner { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; }
+  .cta-inner h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .cta-inner p {
+    color: #8a9ab5;
+    font-size: 1rem;
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+  .cta-buttons {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .cta-note {
+    font-size: 0.8rem;
+    color: #5a6a85;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060b18;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 40px 0 24px;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    margin-bottom: 20px;
+  }
+  .footer-links {
+    display: flex; gap: 24px; flex-wrap: wrap;
+  }
+  .footer-links a {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .footer-bottom p {
+    font-size: 0.78rem;
+    color: #3a4a65;
+  }
+
+  /* ─── STICKY WA FLOAT ─── */
+  .wa-float {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    z-index: 200;
+    display: flex; align-items: center; gap: 10px;
+    background: #25d366;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 13px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 6px 28px rgba(37,211,102,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulseWA 2.5s infinite;
+  }
+  .wa-float:hover { transform: scale(1.05); box-shadow: 0 8px 36px rgba(37,211,102,0.5); animation: none; }
+  .wa-float svg { width: 20px; height: 20px; flex-shrink: 0; }
+  @keyframes pulseWA {
+    0%, 100% { box-shadow: 0 6px 28px rgba(37,211,102,0.35); }
+    50% { box-shadow: 0 6px 40px rgba(37,211,102,0.55); }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up {
+    animation: fadeUp 0.7s ease both;
+  }
+  .fade-up-d1 { animation-delay: 0.1s; }
+  .fade-up-d2 { animation-delay: 0.2s; }
+  .fade-up-d3 { animation-delay: 0.35s; }
+  .fade-up-d4 { animation-delay: 0.5s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-orb { display: none; }
+    .pain-grid { grid-template-columns: 1fr; gap: 36px; }
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    .safety-grid { grid-template-columns: 1fr; }
+    .for-whom-grid { grid-template-columns: 1fr; }
+    .trust-item { border-right: none; border-bottom: 1px solid rgba(232,160,32,0.14); padding: 14px 20px; }
+    .trust-item:last-child { border-bottom: none; }
+    .trust-bar-inner { flex-direction: column; align-items: stretch; }
+  }
+  @media (max-width: 600px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .safety-visual { grid-template-columns: 1fr; }
+    .safety-stat-box.gold-box { grid-column: span 1; }
+    nav .btn-phone { display: none; }
+    .wa-float span { display: none; }
+    .wa-float { padding: 14px; border-radius: 50%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="logo-text">Firebird <span>IIS</span></div>
+      <div class="nav-cta">
+        <a class="btn-phone" href="tel:+91XXXXXXXXXX">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          Call Now
+        </a>
+        <a class="btn-wa" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20want%20to%20know%20more%20about%20FIIS%20Study%20Abroad%20program" target="_blank" rel="noopener">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+
+  <div class="container">
+    <div class="hero-inner">
+      <!-- LEFT COPY -->
+      <div>
+        <div class="hero-label fade-up">
+          <span class="tag">🔥 New Cohort Open · 2025–26</span>
+        </div>
+        <h1 class="hero-headline fade-up fade-up-d1">
+          Low Marks?<br>
+          <span class="line-accent">Still Study Abroad.</span>
+        </h1>
+        <p class="hero-sub fade-up fade-up-d2">
+          Firebird IIS prepares Indian students for top global universities in just <strong>8 months</strong> — with a guaranteed offer letter and a pathway starting at just <strong>₹8 Lakhs.</strong>
+        </p>
+        <div class="hero-pills fade-up fade-up-d3">
+          <span class="pill">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Guaranteed Offer Letter
+          </span>
+          <span class="pill">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Starting ₹8 Lakhs
+          </span>
+          <span class="pill">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Class of 20 Students
+          </span>
+          <span class="pill">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            8-Month Ready
+          </span>
+        </div>
+        <div class="hero-ctas fade-up fade-up-d4">
+          <a class="btn-primary" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20want%20a%20free%20counselling%20session" target="_blank">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Book Free Counselling
+          </a>
+          <a class="btn-secondary" href="#pathway">
+            See the 8-Month Plan →
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT FORM -->
+      <div class="hero-form-card fade-up fade-up-d2">
+        <h3>Get Your Free Study Abroad Assessment</h3>
+        <p>Takes 60 seconds · No obligation · Expert calls you back</p>
+
+        <div class="form-group">
+          <label>Student Name</label>
+          <input type="text" placeholder="Enter full name">
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" placeholder="Your city">
+        </div>
+        <div class="form-group">
+          <label>Current Stage</label>
+          <select>
+            <option value="" disabled selected>Select your situation</option>
+            <option>Studying in Class 12</option>
+            <option>Completed Class 12</option>
+            <option>Gap Year Student</option>
+            <option>Parent Enquiring for Child</option>
+          </select>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()">Get Free Counselling →</button>
+        <p class="form-note">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          &nbsp;Your details are safe. We do not share or spam.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-bar-inner">
+      <div class="trust-item">
+        <div>
+          <div class="trust-num">₹8L</div>
+          <div class="trust-label">Starting<br>Pathway Cost</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div>
+          <div class="trust-num">8</div>
+          <div class="trust-label">Months to<br>University Ready</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div>
+          <div class="trust-num">20</div>
+          <div class="trust-label">Students Per<br>Classroom</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div>
+          <div class="trust-num">100%</div>
+          <div class="trust-label">Guaranteed<br>Offer Letter</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div>
+          <div class="trust-num">Intl.</div>
+          <div class="trust-label">Faculty &<br>Standards</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN → SOLUTION -->
+<section class="pain-section">
+  <div class="container">
+    <div class="pain-grid">
+      <div class="pain-content">
+        <span class="tag">The Reality Most Don't Talk About</span>
+        <h2 style="margin-top:16px;">Low Board Scores Shouldn't<br>Kill a Global Dream.</h2>
+        <p>Every year, thousands of ambitious Indian students are told "your marks aren't enough" — and silently give up on studying abroad. FIIS was built to change that story.</p>
+        <p>We bridge the gap between where you are and where top international universities want you to be — through a structured, internationally-standard 8-month foundation programme.</p>
+
+        <ul class="pain-list">
+          <li><span class="icon-x">✗</span> Rejected from abroad because of low 12th scores</li>
+          <li><span class="icon-x">✗</span> Parents worried about safety & unknown environment</li>
+          <li><span class="icon-x">✗</span> No peer group abroad — feeling alone & fearful</li>
+          <li><span class="icon-x">✗</span> Expensive study abroad options out of reach</li>
+          <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 6px 0;">
+          <li><span class="icon-check">✓</span> FIIS gives you a guaranteed pathway — regardless of board marks</li>
+          <li><span class="icon-check">✓</span> Peer cohort built before you leave India</li>
+          <li><span class="icon-check">✓</span> Structured ₹8L pathway — not ₹40L</li>
+        </ul>
+      </div>
+
+      <div class="solution-box">
+        <div class="solution-big-num">₹8L</div>
+        <div class="solution-big-label">Complete Pathway — Inclusive</div>
+
+        <div class="solution-items">
+          <div class="solution-item">
+            <div class="solution-icon">📜</div>
+            <div class="solution-item-text">
+              <strong>Guaranteed Offer Letter</strong>
+              <span>Secured university placement — we don't proceed without it</span>
+            </div>
+          </div>
+          <div class="solution-item">
+            <div class="solution-icon">🎓</div>
+            <div class="solution-item-text">
+              <strong>International Faculty</strong>
+              <span>World-class teaching standards, inside India first</span>
+            </div>
+          </div>
+          <div class="solution-item">
+            <div class="solution-icon">👥</div>
+            <div class="solution-item-text">
+              <strong>Cohort of 20 Students</strong>
+              <span>Intimate classrooms — individual attention guaranteed</span>
+            </div>
+          </div>
+          <div class="solution-item">
+            <div class="solution-icon">🌍</div>
+            <div class="solution-item-text">
+              <strong>8 Months · Globally Ready</strong>
+              <span>From enrolled to university-entrance ready</span>
+            </div>
+          </div>
+          <div class="solution-item">
+            <div class="solution-icon">🛡️</div>
+            <div class="solution-item-text">
+              <strong>Parent Peace-of-Mind</strong>
+              <span>Safety support, peer network, family connect</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE BENEFITS -->
+<section class="benefits-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Why FIIS</span>
+      <h2>Everything You Need to<br><span class="gold">Go Global with Confidence</span></h2>
+      <p>Seven reasons why FIIS is India's most complete study-abroad preparation programme for students who've been told "no".</p>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card featured">
+        <span class="benefit-emoji">🎯</span>
+        <h3>Guaranteed Pathway into Top Universities</h3>
+        <p>We don't just "try" to get you in. Our structured academic bridge programme ends with a confirmed offer letter from a ranked global university — or we don't stop working.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-emoji">💰</span>
+        <h3>Unbeatable Cost Advantage</h3>
+        <p>At ₹8 Lakhs, our pathway costs a fraction of direct international tuition — without compromising on outcome quality. Comparable programmes abroad cost 5–10× more.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-emoji">📚</span>
+        <h3>Strong Academic Support</h3>
+        <p>Personalised coaching, international-standard curriculum, and close faculty mentorship to crack top university admission requirements — even with lower board scores.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-emoji">⚡</span>
+        <h3>University-Ready in 8 Months</h3>
+        <p>Our compressed but intensive 8-month programme means you don't lose years. Students complete the full pathway and enter global universities within a single academic cycle.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-emoji">🤝</span>
+        <h3>Peer Group Built Before You Leave</h3>
+        <p>FIIS connects you with your future classmates while still in India — so you arrive abroad with familiar faces, a ready social circle, and zero "stranger anxiety".</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-emoji">🛡️</span>
+        <h3>Safety for Students, Peace for Parents</h3>
+        <p>We address every parent's concern head-on — structured transition support, local contact networks, safety protocols, and regular family communication channels.</p>
+      </div>
+
+      <div class="benefit-card" style="grid-column: span 3; display: flex; gap: 20px; align-items: flex-start;">
+        <span class="benefit-emoji" style="font-size:2.4rem; margin-top:4px;">🌐</span>
+        <div>
+          <h3>International Faculty, Standards & Campus Exposure</h3>
+          <p>Learn from internationally qualified educators under globally benchmarked academic standards — all from India, before you step into a foreign university. The transition shock is eliminated by design.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8-MONTH PATHWAY TIMELINE -->
+<section class="pathway-section" id="pathway">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">The 8-Month Roadmap</span>
+      <h2>From India to<br><span class="gold">International University</span></h2>
+      <p>A clear, structured journey — every step planned, every milestone guaranteed.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-marker">M1</div>
+        <div class="timeline-content">
+          <div class="timeline-month">Month 1 · Foundation</div>
+          <h3>Free Counselling → Enrolment → Assessment</h3>
+          <p>You meet our counsellors, get a personalised pathway plan, and complete your academic assessment. Your university match is identified. Offer letter process begins.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker">M2</div>
+        <div class="timeline-content">
+          <div class="timeline-month">Month 2–3 · Academic Bridge</div>
+          <h3>International Curriculum Begins</h3>
+          <p>Classes start in a cohort of just 20 students. International faculty teach you the academic skills, critical thinking, and language proficiency needed for global universities.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker">M4</div>
+        <div class="timeline-content">
+          <div class="timeline-month">Month 4 · Peer Bonding</div>
+          <h3>Cohort Activities & Campus Exposure</h3>
+          <p>Your peer group solidifies. Campus immersion events, international student experiences, and mentorship sessions help you get comfortable with the global university environment before you leave India.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker">M5</div>
+        <div class="timeline-content">
+          <div class="timeline-month">Month 5–6 · University Prep</div>
+          <h3>Guaranteed Offer Letter Secured</h3>
+          <p>Your confirmed offer letter from a partner university arrives. We handle documentation, application review, and pre-departure orientation simultaneously.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker">M7</div>
+        <div class="timeline-content">
+          <div class="timeline-month">Month 7–8 · Departure Prep</div>
+          <h3>Visa, Safety Briefing & Family Handover</h3>
+          <p>Student visa process, detailed safety briefing for parents, emergency contact networks in destination country, and final pre-departure check. You leave confident — your parents feel secure.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker">🎓</div>
+        <div class="timeline-content">
+          <div class="timeline-month">Month 8+ · Destination</div>
+          <h3>You're a Global University Student</h3>
+          <p>You arrive with your peer cohort, your offer letter, and an 8-month head start over students who went unprepared. Your future starts here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="for-whom-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Is This For You?</span>
+      <h2>FIIS Is Built For<br><span class="gold">These Students & Families</span></h2>
+    </div>
+
+    <div class="for-whom-grid">
+      <div class="whom-card">
+        <div class="whom-card-icon">📖</div>
+        <div>
+          <h3>Class 12 Students (Studying or Completed)</h3>
+          <p>Whether you're in your final year or just got your results — if you have a dream to study abroad but your marks feel like a barrier, FIIS has your pathway sorted.</p>
+        </div>
+      </div>
+      <div class="whom-card">
+        <div class="whom-card-icon">⏸️</div>
+        <div>
+          <h3>Gap Year Students</h3>
+          <p>Spent a year figuring things out? FIIS turns your gap year into an asset — our 8-month programme gets you university-ready faster than a second attempt at domestic options.</p>
+        </div>
+      </div>
+      <div class="whom-card">
+        <div class="whom-card-icon">👨‍👩‍👧</div>
+        <div>
+          <h3>High-Income Parents in Tier 1 & Tier 2 Cities</h3>
+          <p>You want the best for your child — but want safety assurances, transparent costs, and real guarantees. FIIS gives you all three, backed by structured processes and parent communication systems.</p>
+        </div>
+      </div>
+      <div class="whom-card">
+        <div class="whom-card-icon">🌏</div>
+        <div>
+          <h3>Students Rejected by Indian Colleges</h3>
+          <p>JEE didn't go as planned? Competitive cutoffs too high? That doesn't close the world. FIIS opens doors to internationally recognised universities that value potential over a single exam score.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY & PARENTS SECTION -->
+<section class="safety-section">
+  <div class="container">
+    <div class="safety-grid">
+      <div class="safety-content">
+        <span class="tag">For Parents</span>
+        <h2 style="margin-top:16px;">"Is My Child Going to<br>Be Safe Abroad?"</h2>
+        <p>We hear this from every parent. It's the most important question — and we take it more seriously than anyone else in this space.</p>
+        <p>FIIS doesn't just send your child off with a ticket and a wish. We build the support structure before departure, during transition, and throughout university life.</p>
+
+        <ul class="safety-checklist">
+          <li>Peer cohort built in India — your child arrives with friends, not strangers</li>
+          <li>Emergency contact network in the destination country</li>
+          <li>Parent communication protocol — regular check-ins and updates</li>
+          <li>Pre-departure safety and life-skills orientation</li>
+          <li>International student support systems at partner universities</li>
+          <li>Counsellors available post-departure for any concerns</li>
+        </ul>
+      </div>
+
+      <div class="safety-visual">
+        <div class="safety-stat-box gold-box">
+          <div class="stat-big">20</div>
+          <div class="stat-small">Max Students Per Cohort<br>Personal Attention. Not a Factory.</div>
+        </div>
+        <div class="safety-stat-box">
+          <div class="stat-big">8</div>
+          <div class="stat-small">Months<br>Full Support</div>
+        </div>
+        <div class="safety-stat-box">
+          <div class="stat-big">₹8L</div>
+          <div class="stat-small">All-In<br>Pathway Cost</div>
+        </div>
+        <div class="safety-stat-box" style="grid-column: span 2;">
+          <div class="stat-big">100%</div>
+          <div class="stat-small">Guaranteed Offer Letter Before You Pay Full Fees</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Questions & Answers</span>
+      <h2>Things Parents & Students<br><span class="gold">Always Ask Us</span></h2>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">
+          My child scored below 60% in Class 12. Can they still apply?
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">
+          <p>Yes — absolutely. FIIS was designed specifically for students whose board scores don't reflect their potential. Our 8-month pathway programme builds the academic profile that international universities accept. Low marks in Class 12 are not a barrier at FIIS.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">
+          What does the ₹8 Lakh cost include?
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">
+          <p>The ₹8 Lakh pathway cost covers the FIIS bridge programme — including tuition, international faculty sessions, academic support, university application assistance, and offer letter procurement. University tuition fees abroad are separate and depend on the institution chosen. A counsellor will walk you through the full cost breakdown in your free session.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">
+          What is a "guaranteed offer letter"? How is it guaranteed?
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">
+          <p>FIIS has formal partnerships with international universities who accept students completing our bridge programme. These partnerships come with admission guarantees — meaning students who complete our programme to standard receive an offer letter from a partner university. We do not advance students through the programme without securing their placement first. Specific terms are shared during counselling.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">
+          Which countries / universities does FIIS place students in?
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">
+          <p>FIIS works with partner universities across multiple countries. The right destination for your child depends on their goals, subject interests, and budget. Our counsellors will present all options transparently during your free assessment session — no pressure, full information.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">
+          I'm worried about my child being alone abroad. How does FIIS address safety?
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">
+          <p>This is the most important concern parents raise — and we address it structurally. Your child joins a cohort of up to 20 Indian students who go through the entire 8-month programme together. By the time they depart, they have real friendships built. They don't land in an unknown country alone; they land with their cohort. In addition, we provide emergency contacts, parent communication channels, and pre-departure orientation for both students and families.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">
+          Is this good for gap year students too?
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">
+          <p>Absolutely. Gap year students are among our most motivated cohort members. The FIIS programme turns time that might feel "wasted" into a structured, productive pathway to a global university. Many gap year students find the 8-month format ideal — it fills the gap with real progress.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <span class="tag">Start Your Journey Today</span>
+      <h2 style="margin-top:16px;">Your Global Future<br><span class="gold">Starts with One Call.</span></h2>
+      <p>Book a free 30-minute counselling session. No hard sell. No fees. Just an honest conversation about your child's study abroad options — and a clear pathway forward.</p>
+      <div class="cta-buttons">
+        <a class="btn-primary" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%20counselling%20session%20for%20FIIS" target="_blank">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Book Free Session on WhatsApp
+        </a>
+        <a class="btn-secondary" href="tel:+91XXXXXXXXXX">
+          📞 Call Us Directly
+        </a>
+      </div>
+      <p class="cta-note">Free counselling · No commitment · Tier 1 & Tier 2 city counsellors available</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="logo-text">Firebird <span>IIS</span></div>
+      <div class="footer-links">
+        <a href="https://firebirdiis.com" target="_blank">Main Website</a>
+        <a href="mailto:info@firebirdiis.com">Email Us</a>
+        <a href="tel:+91XXXXXXXXXX">Call Now</a>
+        <a href="https://wa.me/91XXXXXXXXXX" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Firebird International Institute of Studies. All rights reserved.</p>
+      <p style="color:#2a3a55; font-size:0.72rem;">Tagline: Prepare you for the future.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="wa-float" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20FIIS" target="_blank" rel="noopener">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>Chat on WhatsApp</span>
+</a>
+
+<script>
+  // FAQ Toggle
+  function toggleFAQ(btn) {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    // close all
+    document.querySelectorAll('.faq-q').forEach(b => {
+      b.setAttribute('aria-expanded', 'false');
+      b.nextElementSibling.style.maxHeight = null;
+    });
+    if (!expanded) {
+      btn.setAttribute('aria-expanded', 'true');
+      const ans = btn.nextElementSibling;
+      ans.style.maxHeight = ans.scrollHeight + 'px';
+    }
+  }
+
+  // Form submit handler
+  function handleSubmit() {
+    const inputs = document.querySelectorAll('.hero-form-card input, .hero-form-card select');
+    const name = inputs[0].value.trim();
+    const phone = inputs[1].value.trim();
+    if (!name || !phone) {
+      alert('Please fill in your name and mobile number.');
+      return;
+    }
+    const msg = encodeURIComponent(`Hi FIIS, I'd like a free study abroad counselling session.\n\nName: ${name}\nPhone: ${phone}\nCity: ${inputs[2].value || 'Not specified'}\nStage: ${inputs[3].value || 'Not specified'}`);
+    window.open(`https://wa.me/91XXXXXXXXXX?text=${msg}`, '_blank');
+  }
+
+  // Intersection Observer for subtle scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.benefit-card, .whom-card, .timeline-item, .safety-stat-box').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
